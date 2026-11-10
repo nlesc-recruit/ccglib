@@ -3,10 +3,10 @@
 #include <mutex>
 #include <stdexcept>
 #include <type_traits>
-#include <xtensor/xadapt.hpp>
-#include <xtensor/xcomplex.hpp>
-#include <xtensor/xtensor.hpp>
-#include <xtensor/xview.hpp>
+#include <xtensor/containers/xadapt.hpp>
+#include <xtensor/containers/xtensor.hpp>
+#include <xtensor/misc/xcomplex.hpp>
+#include <xtensor/views/xview.hpp>
 
 #include <ccglib/common/helper.h>
 #include <ccglib/gemm/reference.h>

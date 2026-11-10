@@ -18,7 +18,10 @@ project adheres to [Semantic Versioning](http://semver.org/).
   is in alphabetical order. Code must use the enumerator names; hardcoded
   integers would now mean something else.
 - Fix out-of-bounds memory access in the packing benchmark in the pack
-  direction, which caused a GPU memory access fault on AMD GPUs for large sizes
+  direction, which caused a GPU memory access fault on AMD GPUs for large sizes.
+- Update xtl to 0.8.2 and xtensor to 0.27.1, which fixes the CMake deprecation
+  warnings about `cmake_minimum_required` that the old versions trigger.
+  xtensor 0.26 moved its headers into subdirectories, so the includes changed.
 
 ## \[0.2.1\] - 2026-04-28
 
