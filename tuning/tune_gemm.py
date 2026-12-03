@@ -124,8 +124,7 @@ if __name__ == "__main__":
     if backend == "hip":
         from hip import hip
 
-        device_properties = hip.hipDeviceProp_t()
-        hip.hipGetDeviceProperties(device_properties, 0)
+        res, device_properties = hip.hipGetDeviceProperties(0)
         warp_size = device_properties.warpSize
         smem_size = device_properties.sharedMemPerBlock
     else:
