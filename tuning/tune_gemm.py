@@ -270,7 +270,7 @@ if __name__ == "__main__":
             device_id = os.environ.get("ROCR_VISIBLE_DEVICES", 0)
         else:
             sensor_name = "nvidia"
-            device_id = os.environ.get("CUDA_VISIBLE_DEVICES", 0)
+            device_id = 0
         pmtobserver = PMTObserver({sensor_name: device_id}, use_continuous_observer=True)
         observers.append(pmtobserver)
         metrics["Watt"] = lambda p: 1e3 * p[f"{sensor_name}_energy"] / p["time"]
