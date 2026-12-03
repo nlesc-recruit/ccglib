@@ -271,7 +271,9 @@ if __name__ == "__main__":
         else:
             sensor_name = "nvidia"
             device_id = 0
-        pmtobserver = PMTObserver({sensor_name: device_id}, use_continuous_observer=True)
+        pmtobserver = PMTObserver(
+            {sensor_name: device_id}, use_continuous_observer=True
+        )
         observers.append(pmtobserver)
         metrics["Watt"] = lambda p: 1e3 * p[f"{sensor_name}_energy"] / p["time"]
         metrics["TFLOPS/J"] = (
