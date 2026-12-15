@@ -37,14 +37,7 @@ elseif(${CCGLIB_BACKEND_CUDA})
   set(LINK_gpu_runtime CUDA::cudart)
 endif()
 
-# fetch cudawrappers
-include(FetchContent)
-FetchContent_Declare(
-  cudawrappers
-  GIT_REPOSITORY https://github.com/nlesc-recruit/cudawrappers
-  GIT_TAG "main")
-FetchContent_MakeAvailable(cudawrappers)
-
+include(cmake/cudawrappers.cmake)
 include(cmake/xtensor.cmake)
 
 option(CCGLIB_BUILD_TESTING "Build the test suite" OFF)

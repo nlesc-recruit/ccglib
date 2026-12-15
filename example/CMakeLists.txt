@@ -13,13 +13,7 @@ else()
   enable_language(CUDA)
 endif()
 
-include(FetchContent)
-
-FetchContent_Declare(
-  cudawrappers
-  GIT_REPOSITORY https://github.com/nlesc-recruit/cudawrappers
-  GIT_TAG "main")
-FetchContent_MakeAvailable(cudawrappers)
+include("${CMAKE_CURRENT_LIST_DIR}/../cmake/cudawrappers.cmake")
 
 if(NOT DEFINED CCGLIB_GIT_REVISION)
   set(CCGLIB_GIT_REVISION "origin/main")
