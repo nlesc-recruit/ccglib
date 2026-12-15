@@ -130,6 +130,11 @@ void Kernel::LoadWisdom(cu::Device &device, size_t B, size_t M, size_t N,
   space.restriction((m_per_block / m_per_warp) * (n_per_block / n_per_warp) *
                         warp_size <=
                     max_threads);
+  // The int1 kernel does not support padding
+  if (precision_.input_type == ValueType::int1) {
+    space.restriction(M % m_per_block == 0);
+    space.restriction(N % n_per_block == 0);
+  }
 
   const std::string key = GetName() + "_" + ToString(precision_.input_type) +
                           "_to_" + ToString(precision_.output_type);
