@@ -73,7 +73,8 @@ Pipeline::Impl::Impl(size_t B, size_t M, size_t N, size_t K, cu::Device &device,
 
   const Precision precision(input_precision, output_precision);
   // x, y, z = m_per_block, n_per_block, k_per_wmma
-  const dim3 dimensions = ccglib::mma::GEMM::GetDimensions(precision, variant);
+  const dim3 dimensions =
+      ccglib::mma::GEMM::GetDimensions(B, M, N, K, device_, precision, variant);
 
   if (requires_transpose_) {
     transpose_a_ = std::make_unique<ccglib::transpose::Transpose>(

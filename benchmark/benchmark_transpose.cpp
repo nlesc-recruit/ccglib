@@ -157,9 +157,17 @@ int main(int argc, const char *argv[]) {
             << nr_benchmarks * benchmark_duration * (num_sizes + 1) << " s"
             << std::endl;
 
+  // GPU init
+  cu::init();
+  cu::Device device(device_id);
+  cu::Context context(CU_CTX_SCHED_BLOCKING_SYNC, device);
+  cu::Stream stream;
+
   // Verify input matrix shape
+  // Use the tile sizes of a GEMM with the first M x N matrix as input
   const dim3 tile_sizes =
-      ccglib::mma::GEMM::GetDimensions(gemm_precision, gemm_variant);
+      ccglib::mma::GEMM::GetDimensions(B, M_input[0], M_input[0], N_input[0],
+                                       device, gemm_precision, gemm_variant);
 
   std::vector<size_t> M(num_sizes);
   std::vector<size_t> N(num_sizes);
@@ -190,12 +198,6 @@ int main(int argc, const char *argv[]) {
   for (size_t i = 0; i < num_sizes; i++) {
     num_elements = std::max(num_elements, M[i] * N[i]);
   }
-
-  // GPU init
-  cu::init();
-  cu::Device device(device_id);
-  cu::Context context(CU_CTX_SCHED_BLOCKING_SYNC, device);
-  cu::Stream stream;
 
   // Allocate memory for GEMM input / output
   const size_t bytes = B * complex * num_elements * nr_input_bits / CHAR_BIT;

@@ -31,7 +31,9 @@ public:
     size_t nbuffer;
   };
 
-  Kernel(Precision precision, const Variant &variant);
+  // The problem size and device are used to select the tuning parameters
+  Kernel(Precision precision, const Variant &variant, cu::Device &device,
+         size_t B, size_t M, size_t N, size_t K);
 
   dim3 GetThreads(cu::Device &device) const;
   std::string GetSource() const;
@@ -47,6 +49,9 @@ private:
   template <ValueType T> Parameters GetCompileParameters() const;
 
   void SetParameters(const Precision precision);
+
+  // Replace the default parameters by those from a wisdom file, if available
+  void LoadWisdom(cu::Device &device, size_t B, size_t M, size_t N, size_t K);
 
   template <ValueType T> std::string GetSource() const;
 };

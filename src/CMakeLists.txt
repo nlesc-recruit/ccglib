@@ -23,7 +23,8 @@ add_library(
   $<TARGET_OBJECTS:packing> $<TARGET_OBJECTS:pipeline>)
 
 target_link_libraries(ccglib PUBLIC cudawrappers::cu cudawrappers::nvrtc)
-target_link_libraries(ccglib PRIVATE OpenMP::OpenMP_CXX xtensor)
+target_link_libraries(ccglib PRIVATE OpenMP::OpenMP_CXX xtensor
+                                     kernel_launcher::kernel_launcher)
 
 target_embed_source(ccglib ../kernels/gemm_kernel_float.cu)
 target_embed_source(ccglib ../kernels/gemm_kernel_int1.cu)

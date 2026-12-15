@@ -14,8 +14,9 @@ add_library(
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${CCGLIB_INCLUDE_DIR})
 
-target_link_libraries(${PROJECT_NAME} PRIVATE cudawrappers::cu
-                                              cudawrappers::nvrtc)
+target_link_libraries(
+  ${PROJECT_NAME} PRIVATE cudawrappers::cu cudawrappers::nvrtc
+                          kernel_launcher::kernel_launcher)
 
 if(${CCGLIB_BACKEND_HIP})
   get_target_property(sources ${PROJECT_NAME} SOURCES)
