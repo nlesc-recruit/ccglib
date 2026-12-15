@@ -79,7 +79,11 @@ struct fp4_e2m1 {
     return 0;
 #elif defined(__HIP__)
     return static_cast<unsigned char>(
+#if HIP_VERSION_MAJOR < 7
         __hip_cvt_float_to_fp4(value, __HIP_E2M1, hipSatfinite) << 2);
+#else
+        __hip_cvt_float_to_fp4(value, __HIP_E2M1, hipRoundNearest) << 2);
+#endif
 #else
     return static_cast<unsigned char>(
         __nv_cvt_float_to_fp4(value, __NV_E2M1, cudaRoundNearest) << 2);
