@@ -48,9 +48,8 @@ FetchContent_Declare(
   GIT_TAG "main")
 FetchContent_MakeAvailable(cudawrappers)
 
-# fetch Kernel Launcher
-# URL and branch are temporary until a kernel launcher version
-# with HIP support is released
+# fetch Kernel Launcher URL and branch are temporary until a kernel launcher
+# version with HIP support is released
 set(KERNEL_LAUNCHER_BACKEND ${CCGLIB_BACKEND})
 FetchContent_Declare(
   kernel_launcher
