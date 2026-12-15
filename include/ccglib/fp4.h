@@ -96,8 +96,7 @@ struct fp4_e2m1 {
     static_cast<void>(container);
     return 0.0f;
 #elif defined(__HIP__)
-    return static_cast<float>(
-        __hip_cvt_fp4_to_halfraw(container >> 2, __HIP_E2M1));
+    return static_cast<float>(__hip_fp4_e2m1(container >> 2));
 #else
     return __half2float(__nv_cvt_fp4_to_halfraw(container >> 2, __NV_E2M1));
 #endif
