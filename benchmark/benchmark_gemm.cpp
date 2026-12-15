@@ -172,26 +172,38 @@ int main(int argc, const char *argv[]) {
             << nr_benchmarks * benchmark_duration * (num_sizes + 1) << " s"
             << std::endl;
 
-  // Verify input matrix shape
-  const dim3 tile_sizes =
-      ccglib::mma::GEMM::GetDimensions(gemm_precision, gemm_variant);
+  // GPU init
+  cu::init();
+  cu::Device device(device_id);
+  cu::Context context(CU_CTX_SCHED_BLOCKING_SYNC, device);
+  cu::Stream stream;
 
-  std::vector<size_t> M(num_sizes);
-  std::vector<size_t> N(num_sizes);
-  std::vector<size_t> K(num_sizes);
+  // Verify input matrix shape
+  std::vector<size_t> M = M_input;
+  std::vector<size_t> N = N_input;
+  std::vector<size_t> K = K_input;
+  const auto get_tile_sizes = [&](size_t i) {
+    return ccglib::mma::GEMM::GetDimensions(B, M[i], N[i], K[i], device,
+                                            gemm_precision, gemm_variant);
+  };
   if (pad) {
     for (size_t i = 0; i < num_sizes; i++) {
-      M[i] = align(M_input[i], tile_sizes.x);
-      N[i] = align(N_input[i], tile_sizes.y);
-      K[i] = align(K_input[i], tile_sizes.z);
+      dim3 tile_sizes = get_tile_sizes(i);
+      // The tile sizes may depend on the problem size, so get them again after
+      // padding
+      while (M[i] % tile_sizes.x != 0 || N[i] % tile_sizes.y != 0 ||
+             K[i] % tile_sizes.z != 0) {
+        M[i] = align(M[i], tile_sizes.x);
+        N[i] = align(N[i], tile_sizes.y);
+        K[i] = align(K[i], tile_sizes.z);
+        tile_sizes = get_tile_sizes(i);
+      }
     }
   } else {
-    M = M_input;
-    N = N_input;
-    K = K_input;
     // Int1 kernel does not support non-multiples
     if (gemm_precision.input_type == ccglib::ValueType::int1) {
       for (size_t i = 0; i < num_sizes; i++) {
+        const dim3 tile_sizes = get_tile_sizes(i);
         if (M[i] % tile_sizes.x != 0) {
           throw std::runtime_error("all m must be a multiple of " +
                                    std::to_string(tile_sizes.x));
@@ -218,12 +230,6 @@ int main(int argc, const char *argv[]) {
     num_b = std::max(num_b, N[i] * K[i]);
     num_c = std::max(num_c, M[i] * N[i]);
   }
-
-  // GPU init
-  cu::init();
-  cu::Device device(device_id);
-  cu::Context context(CU_CTX_SCHED_BLOCKING_SYNC, device);
-  cu::Stream stream;
 
   const size_t nr_input_bits = gemm_precision.GetInputBits();
   const size_t nr_output_bits = gemm_precision.GetOutputBits();

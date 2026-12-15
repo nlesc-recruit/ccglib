@@ -1,0 +1,9 @@
+{"version": "1.0", "objective": "time", "tunable_parameters": ["M_PER_BLOCK", "N_PER_BLOCK", "M_PER_WARP", "N_PER_WARP", "NBUFFER"], "key": "wmma_complex_gemm_opt_int1_to_int32"}
+{"config": [128, 64, 32, 64, 4], "problem_size": [32768, 8192, 524288], "features": {"BATCH_SIZE": 1}, "environment": {"device_name": "NVIDIA A100-PCIE-40GB", "compute_capability": "sm_80"}, "time": 365.97310965401783}
+{"config": [128, 64, 32, 64, 2], "problem_size": [38912, 8192, 524288], "features": {"BATCH_SIZE": 1}, "environment": {"device_name": "NVIDIA A100-PCIE-40GB", "compute_capability": "sm_80"}, "time": 418.3353053501674}
+{"config": [32, 64, 32, 32, 2], "problem_size": [8192, 8192, 8192], "features": {"BATCH_SIZE": 1}, "environment": {"device_name": "NVIDIA A100-PCIE-40GB", "compute_capability": "sm_80"}, "time": 2.8549120085580006}
+{"config": [16, 32, 16, 16, 8], "problem_size": [1024, 1024, 256], "features": {"BATCH_SIZE": 256}, "environment": {"device_name": "NVIDIA A100-PCIE-40GB", "compute_capability": "sm_80"}, "time": 1.469133700643267}
+{"config": [256, 32, 128, 16, 2], "problem_size": [32768, 8192, 524288], "features": {"BATCH_SIZE": 1}, "environment": {"device_name": "NVIDIA RTX 4000 Ada Generation", "compute_capability": "sm_89"}, "time": 804.8391723632812}
+{"config": [128, 16, 128, 16, 4], "problem_size": [1024, 1024, 256], "features": {"BATCH_SIZE": 256}, "environment": {"device_name": "NVIDIA RTX 4000 Ada Generation", "compute_capability": "sm_89"}, "time": 6.360425131661551}
+{"config": [64, 128, 64, 32, 2], "problem_size": [32768, 8192, 524288], "features": {"BATCH_SIZE": 1}, "environment": {"device_name": "NVIDIA GH200 480GB", "compute_capability": "sm_90"}, "time": 298.37408447265625}
+{"config": [32, 64, 32, 16, 1], "problem_size": [1024, 1024, 256], "features": {"BATCH_SIZE": 256}, "environment": {"device_name": "NVIDIA GH200 480GB", "compute_capability": "sm_90"}, "time": 0.6124799932752337}

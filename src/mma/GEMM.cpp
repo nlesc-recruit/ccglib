@@ -63,7 +63,7 @@ GEMM::Impl::Impl(size_t B_, size_t M_, size_t N_, size_t K_,
       c_complex_axis_location_(c_complex_axis_location), variant_(variant),
       c_mem_order_(c_mem_order), a_mem_order_(a_mem_order),
       b_mem_order_(b_mem_order), alpha_(alpha), beta_(beta),
-      kernel_(Kernel(precision, variant)) {
+      kernel_(Kernel(precision, variant, device_, B_, M_, N_, K_)) {
   const Kernel::Parameters parameters = kernel_.GetParameters();
   threads_ = kernel_.GetThreads(device_);
   grid_ = dim3(ccglib::helper::ceildiv(N_, parameters.n_per_block),
@@ -295,8 +295,10 @@ void GEMM::Run(CUdeviceptr d_a, CUdeviceptr d_b, CUdeviceptr d_c) {
   impl_->Run(d_a_, d_b_, d_c_);
 }
 
-dim3 GEMM::GetDimensions(Precision precision, Variant variant) {
-  const Kernel kernel(precision, variant);
+dim3 GEMM::GetDimensions(size_t B_, size_t M_, size_t N_, size_t K_,
+                         cu::Device &device, Precision precision,
+                         Variant variant) {
+  const Kernel kernel(precision, variant, device, B_, M_, N_, K_);
   const Kernel::Parameters parameters = kernel.GetParameters();
   return dim3(parameters.m_per_block, parameters.n_per_block,
               parameters.k_per_wmma);

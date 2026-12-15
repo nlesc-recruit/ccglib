@@ -88,7 +88,8 @@ public:
 
   void init(size_t m, size_t n, size_t k) {
     const dim3 dimensions = ccglib::mma::GEMM::GetDimensions(
-        {InputPrecision, OutputPrecision}, ccglib::mma::opt);
+        kBatchSize, m, n, k, *device_, {InputPrecision, OutputPrecision},
+        ccglib::mma::opt);
     m_per_block_ = dimensions.x;
     n_per_block_ = dimensions.y;
     k_per_wmma_ = dimensions.z;

@@ -36,7 +36,8 @@ public:
        std::complex<float> alpha = {1, 0}, std::complex<float> beta = {0, 0});
   ~GEMM();
   void Run(cu::DeviceMemory &d_a, cu::DeviceMemory &d_b, cu::DeviceMemory &d_c);
-  static dim3 GetDimensions(Precision precision,
+  static dim3 GetDimensions(size_t B_, size_t M_, size_t N_, size_t K_,
+                            cu::Device &device, Precision precision,
                             Variant variant = Variant::opt);
 #ifdef __HIP__
   GEMM(size_t B_, size_t M_, size_t N_, size_t K_, hipDevice_t &device,

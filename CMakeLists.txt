@@ -37,6 +37,9 @@ elseif(${CCGLIB_BACKEND_CUDA})
   set(LINK_gpu_runtime CUDA::cudart)
 endif()
 
+# Dependencies that are linked into ccglib must be position independent as well
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
 # fetch cudawrappers
 include(FetchContent)
 FetchContent_Declare(
@@ -45,6 +48,15 @@ FetchContent_Declare(
   GIT_TAG "main")
 FetchContent_MakeAvailable(cudawrappers)
 
+# fetch Kernel Launcher URL and branch are temporary until a kernel launcher
+# version with HIP support is released
+set(KERNEL_LAUNCHER_BACKEND ${CCGLIB_BACKEND})
+FetchContent_Declare(
+  kernel_launcher
+  GIT_REPOSITORY https://github.com/nlesc-wisdom/kernel_launcher
+  GIT_TAG "expand-hip-support")
+FetchContent_MakeAvailable(kernel_launcher)
+
 include(cmake/xtensor.cmake)
 
 option(CCGLIB_BUILD_TESTING "Build the test suite" OFF)
@@ -52,8 +64,6 @@ option(CCGLIB_BUILD_BENCHMARK "Build the benchmark suite" OFF)
 option(CCGLIB_BUILD_STATIC "Build ccglib as static library" OFF)
 option(CCGLIB_BENCHMARK_WITH_PMT
        "Enable Power Measurement Toolkit support in the benchmark suite" OFF)
-
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 add_subdirectory(src)
 

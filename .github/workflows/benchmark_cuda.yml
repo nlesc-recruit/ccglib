@@ -17,6 +17,7 @@ jobs:
           constraints: zen2
           time: "00:10:00"
           commands: |
+            export CCGLIB_WISDOM_DIR=$(pwd)/wisdom
             module load spack cuda
             cmake -S . -B build -DCCGLIB_BUILD_BENCHMARK=1
             cmake --build build -j

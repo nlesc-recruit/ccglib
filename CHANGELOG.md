@@ -11,6 +11,8 @@ project adheres to [Semantic Versioning](http://semver.org/).
   sm_121a GPUs through warp-level mma.sync instructions with kind::f8f6f4
 - Benchmark command line accepts float4e2m1, float6e2m3 and float6e3m2
 - Run the CUDA test workflow on a B4000 (sm_120) in addition to the AD4000
+- Read GEMM tuning parameters at runtime from Kernel Launcher wisdom files in
+  the directory given by the `CCGLIB_WISDOM_DIR` environment variable
 
 ### Changed
 
@@ -19,6 +21,8 @@ project adheres to [Semantic Versioning](http://semver.org/).
   integers would now mean something else.
 - Fix out-of-bounds memory access in the packing benchmark in the pack
   direction, which caused a GPU memory access fault on AMD GPUs for large sizes
+- `GEMM::GetDimensions` requires the problem size and device, because the block
+  sizes may depend on these when wisdom files are used
 
 ## \[0.2.1\] - 2026-04-28
 
