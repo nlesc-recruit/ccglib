@@ -14,12 +14,8 @@ else()
 endif()
 
 include(FetchContent)
-
-FetchContent_Declare(
-  cudawrappers
-  GIT_REPOSITORY https://github.com/nlesc-recruit/cudawrappers
-  GIT_TAG "main")
-FetchContent_MakeAvailable(cudawrappers)
+cmake_path(GET PROJECT_SOURCE_DIR PARENT_PATH ccglib_root_dir)
+include("${ccglib_root_dir}/cmake/cudawrappers.cmake")
 
 if(NOT DEFINED CCGLIB_GIT_REVISION)
   set(CCGLIB_GIT_REVISION "origin/main")
