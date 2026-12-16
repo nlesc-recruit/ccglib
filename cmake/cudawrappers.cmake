@@ -7,10 +7,13 @@ if(NOT DEFINED CUDAWRAPPERS_VERSION OR CUDAWRAPPERS_VERSION STREQUAL "")
   endif()
 endif()
 
-fetch_once(
-  cudawrappers cudawrappers::cu GIT_REPOSITORY
-  https://github.com/nlesc-recruit/cudawrappers GIT_TAG
-  "${CUDAWRAPPERS_VERSION}")
+# cmake-format: off
+FetchContent_Once(
+  cudawrappers
+  cudawrappers::cu
+  GIT_REPOSITORY https://github.com/nlesc-recruit/cudawrappers
+  GIT_TAG "${CUDAWRAPPERS_VERSION}")
+# cmake-format: on
 
 if(NOT TARGET cudawrappers::nvrtc)
   message(
