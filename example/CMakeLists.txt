@@ -13,7 +13,9 @@ else()
   enable_language(CUDA)
 endif()
 
-include("${CMAKE_CURRENT_LIST_DIR}/../cmake/cudawrappers.cmake")
+include(FetchContent)
+cmake_path(GET PROJECT_SOURCE_DIR PARENT_PATH ccglib_root_dir)
+include("${ccglib_root_dir}/cmake/cudawrappers.cmake")
 
 if(NOT DEFINED CCGLIB_GIT_REVISION)
   set(CCGLIB_GIT_REVISION "origin/main")

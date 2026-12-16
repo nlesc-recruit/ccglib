@@ -37,7 +37,7 @@ elseif(${CCGLIB_BACKEND_CUDA})
   set(LINK_gpu_runtime CUDA::cudart)
 endif()
 
-include(cmake/cudawrappers.cmake)
+include("${PROJECT_SOURCE_DIR}/cmake/cudawrappers.cmake")
 include(cmake/xtensor.cmake)
 
 option(CCGLIB_BUILD_TESTING "Build the test suite" OFF)
