@@ -22,8 +22,8 @@
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
 
-#include <xtensor/xadapt.hpp>
-#include <xtensor/xtensor.hpp>
+#include <xtensor/containers/xadapt.hpp>
+#include <xtensor/containers/xtensor.hpp>
 
 #include "verify.h"
 

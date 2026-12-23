@@ -4,8 +4,8 @@
 #include <iostream>
 #include <limits>
 
-#include <xtensor/xadapt.hpp>
-#include <xtensor/xtensor.hpp>
+#include <xtensor/containers/xadapt.hpp>
+#include <xtensor/containers/xtensor.hpp>
 
 #include <ccglib/common/precision.h>
 #include <ccglib/fp16.h>

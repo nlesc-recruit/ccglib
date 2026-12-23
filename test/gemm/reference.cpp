@@ -2,10 +2,10 @@
 #include <catch2/catch_test_macros.hpp>
 #include <complex>
 #include <limits.h>
-#include <xtensor/xadapt.hpp>
-#include <xtensor/xcomplex.hpp>
-#include <xtensor/xtensor.hpp>
-#include <xtensor/xview.hpp>
+#include <xtensor/containers/xadapt.hpp>
+#include <xtensor/containers/xtensor.hpp>
+#include <xtensor/misc/xcomplex.hpp>
+#include <xtensor/views/xview.hpp>
 
 #include <ccglib/bf16.h>
 #include <ccglib/common/helper.h>
