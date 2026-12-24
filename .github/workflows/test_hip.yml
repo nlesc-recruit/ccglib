@@ -1,0 +1,38 @@
+name: test-hip
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-w7700:
+    name: AMD W7700
+    runs-on: [slurm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astron-rd/slurm-action@v1.3
+        with:
+          partition: rbq
+          gres: gpu:W7700
+          time: "00:15:00"
+          commands: |
+            module load spack/2026.12.11 rocm/10.1.0
+            cmake -S . -B build -DCCGLIB_BUILD_TESTING=1 -DCCGLIB_BACKEND=HIP
+            cmake --build build -j
+            ctest --test-dir build --output-on-failure
+
+  test-r9700:
+    name: AMD R9700
+    runs-on: [slurm]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astron-rd/slurm-action@v1.3
+        with:
+          partition: rbq
+          gres: gpu:R9700
+          time: "00:15:00"
+          commands: |
+            module load spack/2026.12.11 rocm/10.1.0
+            cmake -S . -B build -DCCGLIB_BUILD_TESTING=1 -DCCGLIB_BACKEND=HIP
+            cmake --build build -j
+            ctest --test-dir build --output-on-failure
