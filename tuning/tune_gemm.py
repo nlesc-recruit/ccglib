@@ -312,6 +312,10 @@ if __name__ == "__main__":
         f"-I{ccglib_dir}/include/ccglib/common",
         "-std=c++17",
     ]
+    if backend == "hip":
+        # HIPRTC does not search the ROCm include directory (hip/hip_bfloat16.h)
+        rocm_path = os.environ.get("ROCM_PATH", "/opt/rocm")
+        compiler_options.append(f"-I{rocm_path}/include")
 
     def restrict(*args, **kwargs):
         param_names = list(tune_params.keys())
