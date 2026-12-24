@@ -19,6 +19,8 @@ CMake    | 3.20
 
 Note: Certain input/output types are only supported by specific GPU architectures, see the [table below](#supported-data-types-and-matrix-layouts) for details.
 
+Note: If ROCm is not installed in `/opt/rocm`, for example as an environment module, the runtime compilation of kernels can fail with `'limits.h' file not found`. Set `LLVM_PATH` to the LLVM directory of your ROCm installation, for example `export LLVM_PATH=$ROCM_PATH/llvm`.
+
 ## Installation
 CMake is used to build ccglib. It can either be built as a library, or used in another project as external dependency through CMake.
 To build ccglib locally, run:

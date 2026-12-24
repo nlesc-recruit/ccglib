@@ -17,6 +17,7 @@ jobs:
           time: "00:15:00"
           commands: |
             module load spack/2026.12.11 rocm/10.1.0
+            export LLVM_PATH=$ROCM_PATH/llvm
             cmake -S . -B build -DCCGLIB_BUILD_TESTING=1 -DCCGLIB_BACKEND=HIP
             cmake --build build -j
             ctest --test-dir build --output-on-failure
@@ -33,6 +34,7 @@ jobs:
           time: "00:15:00"
           commands: |
             module load spack/2026.12.11 rocm/10.1.0
+            export LLVM_PATH=$ROCM_PATH/llvm
             cmake -S . -B build -DCCGLIB_BUILD_TESTING=1 -DCCGLIB_BACKEND=HIP
             cmake --build build -j
             ctest --test-dir build --output-on-failure
