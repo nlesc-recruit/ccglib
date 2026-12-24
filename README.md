@@ -19,6 +19,8 @@ CMake    | 3.20
 
 Note: Certain input/output types are only supported by specific GPU architectures, see the [table below](#supported-data-types-and-matrix-layouts) for details.
 
+Note: If ROCm is not installed in `/opt/rocm`, for example as an environment module, the runtime compilation of kernels can fail with `'limits.h' file not found`. Set `LLVM_PATH` to the LLVM directory of your ROCm installation, for example `export LLVM_PATH=$ROCM_PATH/llvm`.
+
 ## Installation
 CMake is used to build ccglib. It can either be built as a library, or used in another project as external dependency through CMake.
 To build ccglib locally, run:
@@ -60,7 +62,7 @@ Input type             | Output type                | NVIDIA              | AMD 
 ----------             | -----------                | ------              | -   | -
 float4e2m1             | float32                    | sm_120a/sm_121a     | ❌ | Values must be stored byte-padded with the 4-bit code in bits 5:2
 float6e2m3/float6e3m2  | float32                    | sm_120a/sm_121a     | ❌ | Values must be stored byte-padded with the 6-bit code in bits 5:0
-float8e4m3/float8e5m2  | float32                    | Ada or newer        | CDNA3 and RDNA4 only | On AMD, only RDNA4 implements float8 in hardware
+float8e4m3/float8e5m2  | float32                    | Ada or newer        | ❌ | Not yet implemented for AMD, see [#73](https://github.com/nlesc-recruit/ccglib/issues/73)
 bfloat16               | bfloat16/float32           | float32 output only | ✅ | -
 float16                | float32/float16            | ✅                  | ✅ | -
 float32                | float32/bfloat16/float16\* | ❌                  | CDNA only  | | -

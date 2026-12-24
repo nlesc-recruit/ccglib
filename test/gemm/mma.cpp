@@ -548,6 +548,10 @@ TEMPLATE_LIST_TEST_CASE_METHOD(GemmTestBasic, "Complex GEMM Test",
                                fp8_e4m3> ||
                 std::is_same_v<typename GemmTestBasic<TestType>::InputType,
                                fp8_e5m2>) {
+#ifdef __HIP_PLATFORM_AMD__
+    // See https://github.com/nlesc-recruit/ccglib/issues/73
+    SKIP("Float8 GEMM is not implemented for AMD GPUs");
+#endif
     if (!hasFP8(*GemmTestBasic<TestType>().device_)) {
       SKIP("Float8 is not supported on this GPU");
     }
@@ -575,22 +579,30 @@ TEMPLATE_LIST_TEST_CASE_METHOD(GemmTestBasic, "Complex GEMM Test",
 TEMPLATE_LIST_TEST_CASE_METHOD(GemmTestOpt, "Complex GEMM Test",
                                "[complex-gemm-test-opt]",
                                TestTypesComplexGemm) {
-  // on AMD, skip on unsupported GPUs
+  if constexpr (std::is_same_v<typename GemmTestBasic<TestType>::InputType,
+                               float>) {
+
+    // on AMD, skip on unsupported GPUs
 #ifdef __HIP_PLATFORM_AMD__
-  if (!isCDNA(*GemmTestBasic<TestType>().device_)) {
-    SKIP("Float32 is only available on CDNA GPUs");
-  }
+    if (!isCDNA(*GemmTestBasic<TestType>().device_)) {
+      SKIP("Float32 is only available on CDNA GPUs");
+    }
 // on NVIDIA, skip on unsupported GPUs
 #else
-  if (isVolta(*GemmTestBasic<TestType>().device_)) {
-    SKIP("Float32 is not available on Volta GPUs");
-  }
+    if (isVolta(*GemmTestBasic<TestType>().device_)) {
+      SKIP("Float32 is not available on Volta GPUs");
+    }
 #endif
+  }
 
   if constexpr (std::is_same_v<typename GemmTestBasic<TestType>::InputType,
                                fp8_e4m3> ||
                 std::is_same_v<typename GemmTestBasic<TestType>::InputType,
                                fp8_e5m2>) {
+#ifdef __HIP_PLATFORM_AMD__
+    // See https://github.com/nlesc-recruit/ccglib/issues/73
+    SKIP("Float8 GEMM is not implemented for AMD GPUs");
+#endif
     if (!hasFP8(*GemmTestBasic<TestType>().device_)) {
       SKIP("Float8 is not supported on this GPU");
     }

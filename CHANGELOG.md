@@ -11,6 +11,9 @@ project adheres to [Semantic Versioning](http://semver.org/).
   sm_121a GPUs through warp-level mma.sync instructions with kind::f8f6f4
 - Benchmark command line accepts float4e2m1, float6e2m3 and float6e3m2
 - Run the CUDA test workflow on a B4000 (sm_120) in addition to the AD4000
+- Run the HIP test and benchmark workflows on a W7700 (RDNA3) and an R9700
+  (RDNA4)
+- Document `LLVM_PATH` for ROCm installations outside `/opt/rocm`
 
 ### Changed
 
@@ -19,6 +22,10 @@ project adheres to [Semantic Versioning](http://semver.org/).
   integers would now mean something else.
 - Fix out-of-bounds memory access in the packing benchmark in the pack
   direction, which caused a GPU memory access fault on AMD GPUs for large sizes
+- GEMM refuses float8 input on AMD GPUs, because the kernel does not support
+  float8 on AMD yet ([#73](https://github.com/nlesc-recruit/ccglib/issues/73)).
+- Fix the opt GEMM test on AMD GPUs other than CDNA. It skipped all input
+  types instead of only float32.
 
 ## \[0.2.1\] - 2026-04-28
 
