@@ -88,3 +88,52 @@ As as example, consider a row-major A matrix of `M` rows and `K` colums, a colum
 Refer to the examples folder for typical usage examples.
 
 ccglib uses [cudawrappers](https://github.com/nlesc-recruit/cudawrappers) to provide a unified interface to CUDA and HIP. Refer to the [cudawrappers documentation](https://cudawrappers.readthedocs.io/en/latest/) for more details.
+
+## Benchmarking
+To build the benchmark suite, set `CCGLIB_BUILD_BENCHMARK`. This builds three programs in `build/benchmark`: `benchmark_gemm`, `benchmark_transpose` and `benchmark_packing`. The examples below give only the required options.
+```shell
+cmake -S . -B build -DCCGLIB_BUILD_BENCHMARK=ON
+cmake --build build
+build/benchmark/benchmark_gemm -m 1024,2048,4096 -n 1024,2048,4096 -k 1024,2048,4096 --precision_in float16
+build/benchmark/benchmark_transpose -m 1024,2048,4096 -n 1024,2048,4096 --precision float16
+build/benchmark/benchmark_packing -n 1048576,16777216,67108864
+```
+
+The size options (`-m`, `-n`, `-k`) take a comma-separated list. The program pairs the lists by position and runs one benchmark for each position. A list with one value applies to all positions. The GPU must support the selected precision, see the [table above](#supported-data-types-and-matrix-layouts).
+
+These options apply to all three programs:
+Option                 | Description | Default
+------                 | ----------- | -------
+`--benchmark_duration` | Approximate duration of each size, in seconds                                                       | `4`
+`--nr_benchmarks`      | Number of times to run the full set of sizes                                                        | `1`
+`--csv`                | Write the results in CSV format. The estimated total duration goes to stderr, not to the results    | off
+`--device`             | GPU device ID                                                                                       | `0`
+`--measure_power`      | Measure the power usage. Only available if built with `CCGLIB_BENCHMARK_WITH_PMT`                   | off
+`-h`, `--help`         | Show all options                                                                                    | -
+
+`benchmark_gemm` options:
+Option            | Description | Default
+------            | ----------- | -------
+`-m`, `-n`, `-k`  | Size(s) of the M, N and K axes                                                                   | required
+`--precision_in`  | Input precision: `float32`, `float16`, `float4e2m1`, `float6e2m3`, `float6e3m2`, `float8e4m3`, `float8e5m2` or `int1` | required
+`--precision_out` | Output precision: `float32`, `float16` or `int1`                                                 | `float32`
+`-b`              | Size of the batch axis                                                                           | `1`
+`--variant`       | GEMM kernel variant: `basic` or `opt`                                                            | `opt`
+`--complex_axis`  | Location of the complex axis: `planar` or `interleaved`                                          | `planar`
+`--pad`           | Pad the input if its size is not a multiple of the tile size                                     | off
+
+`benchmark_transpose` options:
+Option           | Description | Default
+------           | ----------- | -------
+`-m`, `-n`       | Size(s) of the M and N axes                                                                     | required
+`--precision`    | Precision of the GEMM that uses the transposed data, with the same values as `--precision_in`  | required
+`-b`             | Size of the batch axis                                                                          | `1`
+`--variant`      | GEMM kernel variant: `basic` or `opt`                                                           | `opt`
+`--complex_axis` | Location of the complex axis: `planar` or `interleaved`                                         | `planar`
+`--pad`          | Pad the input if its size is not a multiple of the tile size                                    | off
+
+`benchmark_packing` options:
+Option        | Description | Default
+------        | ----------- | -------
+`-n`          | Size(s) of the N axis                                                                           | required
+`--direction` | Packing direction: `pack` or `unpack`                                                           | `pack`
