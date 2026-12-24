@@ -88,3 +88,11 @@ As as example, consider a row-major A matrix of `M` rows and `K` colums, a colum
 Refer to the examples folder for typical usage examples.
 
 ccglib uses [cudawrappers](https://github.com/nlesc-recruit/cudawrappers) to provide a unified interface to CUDA and HIP. Refer to the [cudawrappers documentation](https://cudawrappers.readthedocs.io/en/latest/) for more details.
+
+## Testing
+To build and run the test suite, set `CCGLIB_BUILD_TESTING` and run `ctest`. The tests need a GPU. For an AMD GPU, also add `-DCCGLIB_BACKEND=HIP`.
+```shell
+cmake -S . -B build -DCCGLIB_BUILD_TESTING=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
