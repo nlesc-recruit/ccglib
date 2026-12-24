@@ -23,7 +23,7 @@ Note: Certain input/output types are only supported by specific GPU architecture
 CMake is used to build ccglib. It can either be built as a library, or used in another project as external dependency through CMake.
 To build ccglib locally, run:
 ```shell
-git clone https://git.astron.nl/RD/recruit/ccglib
+git clone https://github.com/nlesc-recruit/ccglib
 cd ccglib
 cmake -S . -B build
 make -C build
@@ -35,7 +35,7 @@ include(FetchContent)
 
 FetchContent_Declare(
   ccglib
-  GIT_REPOSITORY https://git.astron.nl/RD/recruit/ccglib
+  GIT_REPOSITORY https://github.com/nlesc-recruit/ccglib
   GIT_TAG main)
 FetchContent_MakeAvailable(ccglib)
 ```
