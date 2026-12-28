@@ -231,7 +231,7 @@ if __name__ == "__main__":
     # optimized kernel expects padded input, allocate enough memory for maximally padded size
     if args.kernel == "opt":
         m_padded = align(m_global, max(tune_params["M_PER_BLOCK"]))
-        n_padded = align(n_global, max(tune_params["M_PER_BLOCK"]))
+        n_padded = align(n_global, max(tune_params["N_PER_BLOCK"]))
         k_padded = align(k_global, defines["K_PER_WMMA"])
     else:
         # no padding
