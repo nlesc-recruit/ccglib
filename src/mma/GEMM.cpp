@@ -124,9 +124,11 @@ void GEMM::Impl::check_support() {
       throw std::runtime_error("Float8 input is not supported on this device");
     }
 #if defined(__HIP_PLATFORM_AMD__)
-    // The GEMM kernel has no float8 types for AMD yet, see
+    // rocWMMA has no fp8 wmma on CDNA3, only on RDNA4 (16x16x16). See
     // https://github.com/nlesc-recruit/ccglib/issues/73
-    throw std::runtime_error("Float8 GEMM is not implemented for AMD GPUs");
+    if (isCDNA3(device_)) {
+      throw std::runtime_error("Float8 GEMM is not available on CDNA3");
+    }
 #endif
   }
 

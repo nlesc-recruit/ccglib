@@ -1,6 +1,19 @@
+#include <type_traits>
+
 #include "ccglib/bf16.h"
 #include "ccglib/fp16.h"
 #include "ccglib/fp8.h"
+
+// Negate one matrix-b fragment element. Kept as a single template on purpose:
+// overloads are ambiguous for HIP fp8 (it converts to both bfloat16 and
+// float), and bfloat16 cannot be assigned from a float, so dispatch on size.
+template <typename T> __device__ T ccglib_negate_b(T v) {
+  if constexpr (sizeof(T) == 2) {
+    return -v;
+  } else {
+    return static_cast<T>(-static_cast<float>(v));
+  }
+}
 
 #if defined(__HIP_PLATFORM_AMD__)
 #include <rocwmma/rocwmma.hpp>
@@ -154,7 +167,7 @@ extern "C" __global__ void wmma_complex_gemm_basic(C_t C, const A_t A,
           tmp ^= GET_NEGATION_MASK(Tin);
           b[IMAG][n].x[element] = tmp;
         } else {
-          b[IMAG][n].x[element] = -b[IMAG][n].x[element];
+          b[IMAG][n].x[element] = ccglib_negate_b(b[IMAG][n].x[element]);
         }
       }
     }
@@ -323,7 +336,7 @@ extern "C" __global__ void wmma_complex_gemm_opt(C_t C, const A_opt_t A,
           tmp ^= GET_NEGATION_MASK(Tin);
           b[IMAG][n].x[element] = tmp;
         } else {
-          b[IMAG][n].x[element] = -b[IMAG][n].x[element];
+          b[IMAG][n].x[element] = ccglib_negate_b(b[IMAG][n].x[element]);
         }
       }
     }
