@@ -19,6 +19,8 @@ project adheres to [Semantic Versioning](http://semver.org/).
   integers would now mean something else.
 - Fix out-of-bounds memory access in the packing benchmark in the pack
   direction, which caused a GPU memory access fault on AMD GPUs for large sizes
+- Pin the default cudawrappers version to 1.1.0, overridable with
+  `CUDAWRAPPERS_VERSION`
 
 ## \[0.2.1\] - 2026-04-28
 
