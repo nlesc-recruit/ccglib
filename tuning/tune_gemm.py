@@ -87,6 +87,26 @@ def parse_args():
     return parser.parse_args()
 
 
+def hip_pmt_sensor(device_id):
+    """Return the name of the PMT sensor to use for an AMD GPU
+
+    PMT can be built with ROCm-SMI (rocm) or with AMD SMI (amdsmi). ROCm-SMI is
+    deprecated and ROCm 10.1 does not build it by default. PMT then has only the
+    amdsmi sensor.
+    """
+    import pmt
+
+    for name in ("rocm", "amdsmi"):
+        try:
+            if pmt.create(name, device_id) is not None:
+                return name
+        except Exception:
+            pass
+    raise RuntimeError(
+        "PMT has no rocm or amdsmi sensor. Build PMT with build_pmt.sh rocm or amdsmi."
+    )
+
+
 if __name__ == "__main__":
     args = parse_args()
 
@@ -124,8 +144,7 @@ if __name__ == "__main__":
     if backend == "hip":
         from hip import hip
 
-        device_properties = hip.hipDeviceProp_t()
-        hip.hipGetDeviceProperties(device_properties, 0)
+        res, device_properties = hip.hipGetDeviceProperties(0)
         warp_size = device_properties.warpSize
         smem_size = device_properties.sharedMemPerBlock
     else:
@@ -267,10 +286,14 @@ if __name__ == "__main__":
     observers = []
     if observer_type == "pmt":
         if backend == "hip":
-            sensor_name = "rocm"
+            sensor_name = hip_pmt_sensor(device_id)
+            device_id = os.environ.get("ROCR_VISIBLE_DEVICES", 0)
         else:
             sensor_name = "nvidia"
-        pmtobserver = PMTObserver({sensor_name: 0}, use_continuous_observer=True)
+            device_id = 0
+        pmtobserver = PMTObserver(
+            {sensor_name: device_id}, use_continuous_observer=True
+        )
         observers.append(pmtobserver)
         metrics["Watt"] = lambda p: 1e3 * p[f"{sensor_name}_energy"] / p["time"]
         metrics["TFLOPS/J"] = (

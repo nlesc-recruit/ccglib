@@ -15,12 +15,6 @@ endif()
 
 include(FetchContent)
 
-FetchContent_Declare(
-  cudawrappers
-  GIT_REPOSITORY https://github.com/nlesc-recruit/cudawrappers
-  GIT_TAG "main")
-FetchContent_MakeAvailable(cudawrappers)
-
 if(NOT DEFINED CCGLIB_GIT_REVISION)
   set(CCGLIB_GIT_REVISION "origin/main")
 endif()
