@@ -3,8 +3,8 @@
 
 #include <complex>
 #include <limits.h>
-#include <xtensor/xadapt.hpp>
-#include <xtensor/xtensor.hpp>
+#include <xtensor/containers/xadapt.hpp>
+#include <xtensor/containers/xtensor.hpp>
 
 #include <ccglib/gemm/mem_order.h>
 #include <ccglib/gemm/reference.h>

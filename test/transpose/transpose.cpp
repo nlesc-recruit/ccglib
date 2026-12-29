@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <cudawrappers/cu.hpp>
 
-#include <xtensor/xadapt.hpp>
-#include <xtensor/xtensor.hpp>
+#include <xtensor/containers/xadapt.hpp>
+#include <xtensor/containers/xtensor.hpp>
 
 #include <ccglib/bf16.h>
 #include <ccglib/common/arch.h>
