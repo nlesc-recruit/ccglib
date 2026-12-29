@@ -124,8 +124,6 @@ void GEMM::Impl::check_support() {
       throw std::runtime_error("Float8 input is not supported on this device");
     }
 #if defined(__HIP_PLATFORM_AMD__)
-    // The GEMM kernel has no float8 types for AMD yet, see
-    // https://github.com/nlesc-recruit/ccglib/issues/73
     throw std::runtime_error("Float8 GEMM is not implemented for AMD GPUs");
 #endif
   }
