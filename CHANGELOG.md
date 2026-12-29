@@ -23,7 +23,9 @@ project adheres to [Semantic Versioning](http://semver.org/).
 - Fix out-of-bounds memory access in the packing benchmark in the pack
   direction, which caused a GPU memory access fault on AMD GPUs for large sizes
 - GEMM refuses float8 input on AMD GPUs, because the kernel does not support
-  float8 on AMD yet ([#73](https://github.com/nlesc-recruit/ccglib/issues/73)).
+  float8 on AMD yet
+- Pin the default cudawrappers version to 1.1.0, overridable with
+  `CUDAWRAPPERS_VERSION`
 
 ## \[0.2.1\] - 2026-04-28
 
