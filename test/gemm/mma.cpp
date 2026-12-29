@@ -549,7 +549,6 @@ TEMPLATE_LIST_TEST_CASE_METHOD(GemmTestBasic, "Complex GEMM Test",
                 std::is_same_v<typename GemmTestBasic<TestType>::InputType,
                                fp8_e5m2>) {
 #ifdef __HIP_PLATFORM_AMD__
-    // See https://github.com/nlesc-recruit/ccglib/issues/73
     SKIP("Float8 GEMM is not implemented for AMD GPUs");
 #endif
     if (!hasFP8(*GemmTestBasic<TestType>().device_)) {
@@ -596,7 +595,6 @@ TEMPLATE_LIST_TEST_CASE_METHOD(GemmTestOpt, "Complex GEMM Test",
                 std::is_same_v<typename GemmTestBasic<TestType>::InputType,
                                fp8_e5m2>) {
 #ifdef __HIP_PLATFORM_AMD__
-    // See https://github.com/nlesc-recruit/ccglib/issues/73
     SKIP("Float8 GEMM is not implemented for AMD GPUs");
 #endif
     if (!hasFP8(*GemmTestBasic<TestType>().device_)) {
