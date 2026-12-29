@@ -21,7 +21,7 @@ endif()
 
 FetchContent_Declare(
   ccglib
-  GIT_REPOSITORY https://git.astron.nl/RD/recruit/ccglib
+  GIT_REPOSITORY https://github.com/nlesc-recruit/ccglib
   GIT_TAG ${CCGLIB_GIT_REVISION})
 FetchContent_MakeAvailable(ccglib)
 
