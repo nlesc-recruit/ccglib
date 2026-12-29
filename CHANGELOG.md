@@ -26,6 +26,8 @@ project adheres to [Semantic Versioning](http://semver.org/).
   float8 on AMD yet
 - Pin the default cudawrappers version to 1.1.0, overridable with
   `CUDAWRAPPERS_VERSION`
+- Fix the opt GEMM test on AMD GPUs other than CDNA. It skipped all input
+  types instead of only float32.
 
 ## \[0.2.1\] - 2026-04-28
 
