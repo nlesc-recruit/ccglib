@@ -580,7 +580,6 @@ TEMPLATE_LIST_TEST_CASE_METHOD(GemmTestOpt, "Complex GEMM Test",
                                TestTypesComplexGemm) {
   if constexpr (std::is_same_v<typename GemmTestBasic<TestType>::InputType,
                                float>) {
-
     // on AMD, skip on unsupported GPUs
 #ifdef __HIP_PLATFORM_AMD__
     if (!isCDNA(*GemmTestBasic<TestType>().device_)) {
