@@ -124,8 +124,7 @@ if __name__ == "__main__":
     if backend == "hip":
         from hip import hip
 
-        device_properties = hip.hipDeviceProp_t()
-        hip.hipGetDeviceProperties(device_properties, 0)
+        res, device_properties = hip.hipGetDeviceProperties(0)
         warp_size = device_properties.warpSize
         smem_size = device_properties.sharedMemPerBlock
     else:
@@ -268,9 +267,13 @@ if __name__ == "__main__":
     if observer_type == "pmt":
         if backend == "hip":
             sensor_name = "rocm"
+            device_id = os.environ.get("ROCR_VISIBLE_DEVICES", 0)
         else:
             sensor_name = "nvidia"
-        pmtobserver = PMTObserver({sensor_name: 0}, use_continuous_observer=True)
+            device_id = 0
+        pmtobserver = PMTObserver(
+            {sensor_name: device_id}, use_continuous_observer=True
+        )
         observers.append(pmtobserver)
         metrics["Watt"] = lambda p: 1e3 * p[f"{sensor_name}_energy"] / p["time"]
         metrics["TFLOPS/J"] = (
