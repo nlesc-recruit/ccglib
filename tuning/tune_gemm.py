@@ -286,8 +286,8 @@ if __name__ == "__main__":
     observers = []
     if observer_type == "pmt":
         if backend == "hip":
-            sensor_name = hip_pmt_sensor(device_id)
             device_id = os.environ.get("ROCR_VISIBLE_DEVICES", 0)
+            sensor_name = hip_pmt_sensor(device_id)
         else:
             sensor_name = "nvidia"
             device_id = 0
