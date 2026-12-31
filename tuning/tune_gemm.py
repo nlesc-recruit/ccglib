@@ -90,20 +90,25 @@ def parse_args():
 def hip_pmt_sensor(device_id):
     """Return the name of the PMT sensor to use for an AMD GPU
 
-    PMT can be built with ROCm-SMI (rocm) or with AMD SMI (amdsmi). ROCm-SMI is
+    PMT can be built with AMD SMI (amdsmi) or with ROCm-SMI (rocm). ROCm-SMI is
     deprecated and ROCm 10.1 does not build it by default. PMT then has only the
     amdsmi sensor.
+
+    PMT does not fail for a sensor that is not built in. It returns a dummy
+    sensor that always measures 0. The first measurement of a real sensor is
+    named "device". The dummy sensor names it "total".
     """
     import pmt
 
-    for name in ("rocm", "amdsmi"):
+    for name in ("amdsmi", "rocm"):
         try:
-            if pmt.create(name, device_id) is not None:
+            sensor = pmt.create(name, device_id)
+            if sensor is not None and sensor.read().name(0) == "device":
                 return name
         except Exception:
             pass
     raise RuntimeError(
-        "PMT has no rocm or amdsmi sensor. Build PMT with build_pmt.sh rocm or amdsmi."
+        "PMT has no amdsmi or rocm sensor. Build PMT with build_pmt.sh amdsmi or rocm."
     )
 
 
