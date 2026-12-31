@@ -175,7 +175,7 @@ if __name__ == "__main__":
             header = f.read().replace("\n", " ")
         match = re.search("enum ValueType {(.*?)};", header)
         value_type = match.group(1).replace(" ", "").split(",")
-    except Exception as e:
+    except Exception:
         print("Failed to extract ValueType from ccglib:")
         raise
 

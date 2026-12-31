@@ -12,3 +12,11 @@ repos:
     rev: 25.11.0
     hooks:
       - id: black
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      # Only the Pyflakes rules: they find errors such as undefined names,
+      # which no CI job finds, because CI does not run all code paths of the
+      # tuning scripts. Black does the formatting.
+      - id: ruff-check
+        args: [--select=F]
